@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+    font-size: 15px;
+  }
+
+  h1, h2, h3, h4 { @apply font-serif font-normal; }
+
+  ::selection { background: #C5A46D; color: #FFF; }
+
+  /* Keyboard focus stays visible everywhere. */
+  :focus-visible {
+    outline: 2px solid #542B36;
+    outline-offset: 2px;
+  }
+
+  input, select, textarea { @apply bg-white; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12; }
+
+  .eyebrow {
+    @apply font-sans text-[11px] font-medium uppercase tracking-wide3 text-gold-dark;
+  }
+
+  .display {
+    @apply font-serif font-light leading-[1.05] tracking-tight;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[11px] font-medium
+           uppercase tracking-wide2 transition-all duration-500 ease-silk
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-maroon text-ivory hover:bg-maroon-dark; }
+  .btn-gold    { @apply btn bg-gold text-white hover:bg-gold-dark; }
+  .btn-outline { @apply btn border border-maroon/30 text-maroon hover:border-maroon hover:bg-maroon hover:text-ivory; }
+  .btn-ghost   { @apply btn border border-ivory/40 text-ivory hover:bg-ivory hover:text-maroon; }
+
+  .field {
+    @apply w-full border border-charcoal/15 bg-white px-4 py-3 text-sm text-charcoal
+           transition-colors placeholder:text-charcoal/35 focus:border-gold focus:outline-none;
+  }
+  .label { @apply mb-1.5 block text-[11px] font-medium uppercase tracking-wide2 text-charcoal/60; }
+
+  .card-hover { @apply transition-transform duration-700 ease-silk group-hover:scale-[1.04]; }
+
+  .rule { @apply h-px w-full bg-charcoal/10; }
+
+  /* Where a real photograph belongs. Swap for <img> once you have the shoot. */
+  .picture-slot {
+    @apply flex items-center justify-center bg-beige text-center font-serif text-xs
+           italic tracking-wide text-maroon/40;
+    background-image:
+      linear-gradient(135deg, rgba(197,164,109,0.10) 25%, transparent 25%, transparent 50%,
+                      rgba(197,164,109,0.10) 50%, rgba(197,164,109,0.10) 75%, transparent 75%);
+    background-size: 14px 14px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@keyframes threadWipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes markIn     { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Anyone who has asked their system to reduce motion gets the finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
